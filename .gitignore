@@ -1,0 +1,15 @@
+# Dependencies and build output — never commit these.
+node_modules/
+dist/
+.angular/
+bin/
+obj/
+*.user
+.vs/
+.vscode/*
+!.vscode/extensions.json
+# Secrets stay out of Git. Always.
+.env
+*.env.local
+appsettings.*.local.json
+apps/web/public/favicon.ico

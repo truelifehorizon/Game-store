@@ -1,0 +1,55 @@
+# Build with AI: Full-Stack Game Store
+
+Build a real full-stack app with AI as your pair programmer — and stay in charge of every decision.
+
+**Watch the series:** [Build with AI playlist on Zero to AI Builder](https://www.youtube.com/playlist?list=PLaz6Uy8nqga4)
+
+In 12 short episodes we build a game store from an empty repo to a launched app:
+Browser → API → Database → Cloud.
+
+- **Front end:** Angular (Standalone, Zoneless, Signals, `httpResource`, Signal Forms) in `apps/web`
+- **Back end:** .NET Web API with EF Core in `apps/api`
+- **Data:** SQL Server / Azure SQL
+- **Sign-in:** Microsoft Entra ID (public reads, protected writes)
+- **Ship it:** GitHub Actions CI/CD to Azure
+
+Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
+
+## Run it (Ep03 scaffold)
+
+Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
+
+```bash
+# Terminal 1 — the API (http://localhost:5000/health)
+cd apps/api
+dotnet run
+
+# Terminal 2 — the storefront (http://localhost:4200)
+cd apps/web
+npm install
+npm start
+```
+
+## Branch guide
+
+Each milestone branch is the finished code at that point in the series:
+
+| Branch | Episode |
+|---|---|
+| `ep-03-start` | Ep03 Scaffolding — this scaffold |
+| `ep-04-end` | Ep04 Database First |
+| `ep-05-end` | Ep05 Build the API |
+| `ep-06-end` | Ep06 Angular Signals UI |
+| `ep-07-end` | Ep07 Forms & Full CRUD |
+| `ep-10-end` | Ep10 Tests & CI |
+| `ep-12-end` | Ep12 CI/CD & Launch |
+| `main` | Final launched version |
+
+## Episodes
+
+1. How Web Apps Work · 2. Setup · 3. Scaffolding · 4. Database First ·
+5. Build the API · 6. Angular Signals UI · 7. Forms & Full CRUD ·
+8. Sign In with Entra ID · 9. Cart & Checkout Flow · 10. Tests & CI ·
+11. Deploy to Azure · 12. CI/CD & Launch
+
+See `ARCHITECTURE.md` for the four-box map and sequence diagrams.
