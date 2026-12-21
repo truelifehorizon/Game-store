@@ -4,7 +4,9 @@
 
 using GameStore.Api.Data;
 using GameStore.Api.Repositories;
+using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Identity.Web;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -15,6 +17,38 @@ var builder = WebApplication.CreateBuilder(args);
 // and app settings / Key Vault in Azure (Ep11).
 builder.Services.AddDbContext<StoreDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+
+// Ep08: Entra ID validates the person; this API validates the token.
+// AddMicrosoftIdentityWebApi checks signature, issuer, audience, expiry.
+// Until real registration IDs replace the placeholders, writes fail
+// closed (401) while public GETs keep working — never fail open.
+var azureAd = builder.Configuration.GetSection("AzureAd");
+var entraConfigured = Guid.TryParse(azureAd["ClientId"], out _)
+    && Guid.TryParse(azureAd["TenantId"], out _);
+if (entraConfigured)
+{
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddMicrosoftIdentityWebApi(azureAd);
+}
+else
+{
+    // Placeholder mode: a JwtBearer handler with no authority can
+    // validate nothing, so every protected write earns an honest 401.
+    builder.Services
+        .AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
+        .AddJwtBearer();
+}
+
+// Authorization policy: signed in AND granted our access_as_user scope.
+// No/invalid token -> 401 (who are you?); valid token, no scope -> 403.
+builder.Services.AddAuthorization(options =>
+    options.AddPolicy("AccessAsUser", policy => policy
+        .RequireAuthenticatedUser()
+        .RequireAssertion(context => context.User.Claims.Any(claim =>
+            (claim.Type == "scp"
+             || claim.Type == "http://schemas.microsoft.com/identity/claims/scope")
+            && claim.Value.Split(' ').Contains("access_as_user")))));
 
 // Controllers are added now so Ep05 can drop GamesController straight in.
 builder.Services.AddControllers();
@@ -43,5 +77,9 @@ app.MapGet("/health", () => Results.Ok(new
 }));
 
 app.UseCors("AngularDev");
+// Order matters: who are you? (authentication) before what may you
+// do? (authorization), and both before the controllers run.
+app.UseAuthentication();
+app.UseAuthorization();
 app.MapControllers();
 app.Run();

@@ -5,6 +5,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { HttpClient, httpResource } from '@angular/common/http';
 import { form, FormField, min, required } from '@angular/forms/signals';
 import { GameCard } from './game-card/game-card';
+import { AuthService } from './auth/auth.service';
 import type { Game } from './models/game';
 
 const API = 'http://localhost:5000/api/games';
@@ -28,6 +29,9 @@ const emptyForm: GameForm = { title: '', genre: '', price: 0, releaseDate: '', i
 })
 export class App {
   private readonly http = inject(HttpClient);
+  // Ep08: sign-in state drives which buttons exist (kindness);
+  // the API's [Authorize] is the real guard (truth).
+  protected readonly auth = inject(AuthService);
   protected readonly title = signal('Game Store');
 
   protected readonly games = httpResource<Game[]>(() => API);
@@ -59,6 +63,10 @@ export class App {
   });
   protected readonly saveError = signal('');
 
+  constructor() {
+    this.auth.init(); // finish Entra redirect if we just came back
+  }
+
   protected onSearch(event: Event): void {
     this.search.set((event.target as HTMLInputElement).value);
   }
@@ -89,7 +97,9 @@ export class App {
     request.subscribe({
       next: () => { this.cancelEdit(); this.games.reload(); },
       error: (e) => this.saveError.set(
-        e.status === 400 ? 'The API rejected that input — check the fields.'
+        e.status === 401 ? 'Sign in first — writes are protected (401).'
+        : e.status === 403 ? 'Signed in, but not allowed to write (403).'
+        : e.status === 400 ? 'The API rejected that input — check the fields.'
         : e.status === 404 ? 'That game no longer exists.'
         : 'Save failed. Is the API running?'),
     });
@@ -101,7 +111,8 @@ export class App {
     this.http.delete(`${API}/${game.id}`).subscribe({
       next: () => this.games.reload(),
       error: (e) => this.saveError.set(
-        e.status === 404 ? 'That game was already gone.' : 'Delete failed.'),
+        e.status === 401 ? 'Sign in first — writes are protected (401).'
+        : e.status === 404 ? 'That game was already gone.' : 'Delete failed.'),
     });
   }
 }

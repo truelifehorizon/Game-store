@@ -14,5 +14,7 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
+    <!-- Ep08: Entra ID token validation (brings JwtBearer with it). -->
+    <PackageReference Include="Microsoft.Identity.Web" Version="4.18.0" />
   </ItemGroup>
 </Project>

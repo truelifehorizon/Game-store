@@ -1,7 +1,21 @@
 <!-- Ep06: four honest states — loading, error, empty, ready. -->
 <main class="home">
-  <h1>{{ title() }}</h1>
-  <p class="tagline">Build with AI: Full-Stack Game Store</p>
+  <header class="topbar">
+    <div>
+      <h1>{{ title() }}</h1>
+      <p class="tagline">Build with AI: Full-Stack Game Store</p>
+    </div>
+    <!-- Ep08: browsing is public; sign-in unlocks writing. -->
+    <div class="authbox">
+      @if (auth.isSignedIn()) {
+        <span>Signed in as {{ auth.userName() }}</span>
+        <button type="button" (click)="auth.signOut()">Sign out</button>
+      } @else {
+        <button type="button" (click)="auth.signIn()">Sign in</button>
+      }
+    </div>
+  </header>
+  @if (auth.message()) { <p class="error">{{ auth.message() }}</p> }
 
   <div class="controls">
     <input type="search" placeholder="Search games…" aria-label="Search games"
@@ -25,11 +39,12 @@
   } @else {
     <section class="grid">
       @for (game of filtered(); track game.id) {
-        <app-game-card [game]="game" (edit)="startEdit($event)" (remove)="remove($event)" />
+        <app-game-card [game]="game" [canWrite]="auth.isSignedIn()" (edit)="startEdit($event)" (remove)="remove($event)" />
       }
     </section>
   }
-  <!-- Ep07: one Signal Form, two jobs (add / edit). -->
+  <!-- Ep07 form, Ep08 gate: hidden signed-out (API still guards). -->
+  @if (auth.isSignedIn()) {
   <form class="editor" (submit)="$event.preventDefault(); save()">
     <h2>{{ editingId() === null ? 'Add a game' : 'Edit game' }}</h2>
     <label>Title <input [formField]="gameForm.title" /></label>
@@ -56,4 +71,7 @@
       }
     </div>
   </form>
+  } @else {
+    <p class="state">Sign in to add, edit, or delete games. Browsing stays public.</p>
+  }
 </main>

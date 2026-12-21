@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep07 Forms & Full CRUD)
+## Run it (Ep08 Sign In with Entra ID)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -47,6 +47,7 @@ Each milestone branch is the finished code at that point in the series:
 | `ep-05-end` | Ep05 Build the API ✅ |
 | `ep-06-end` | Ep06 Angular Signals UI ✅ |
 | `ep-07-end` | Ep07 Forms & Full CRUD ✅ |
+| `ep-08-end` | Ep08 Sign In with Entra ID ✅ |
 | `ep-10-end` | Ep10 Tests & CI |
 | `ep-12-end` | Ep12 CI/CD & Launch |
 | `main` | Final launched version |
@@ -57,5 +58,20 @@ Each milestone branch is the finished code at that point in the series:
 5. Build the API · 6. Angular Signals UI · 7. Forms & Full CRUD ·
 8. Sign In with Entra ID · 9. Cart & Checkout Flow · 10. Tests & CI ·
 11. Deploy to Azure · 12. CI/CD & Launch
+
+## Entra ID setup (Ep08)
+
+Public reads, protected writes. Until you add real IDs, browsing works
+and writes return 401 (fail closed).
+
+1. In Microsoft Entra ID, register the **API**: expose a scope named
+   `access_as_user` (Application ID URI `api://<api-client-id>`).
+2. Register the **SPA**: platform *Single-page application*, redirect URI
+   `http://localhost:4200`; add API permission for `access_as_user`.
+3. API: put tenant/API client IDs in `apps/api/appsettings.json` (`AzureAd`).
+4. Web: put SPA client ID, tenant ID, and scope in
+   `apps/web/src/app/auth/auth.config.ts`.
+5. IDs are name tags, not secrets. Never commit a client secret, and
+   never put one in browser code.
 
 See `ARCHITECTURE.md` for the four-box map and sequence diagrams.
