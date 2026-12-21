@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep11 Deploy to Azure)
+## Run it (final — all 12 episodes)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -51,8 +51,8 @@ Each milestone branch is the finished code at that point in the series:
 | `ep-09-end` | Ep09 Cart & Checkout Flow ✅ |
 | `ep-10-end` | Ep10 Tests & CI ✅ |
 | `ep-11-end` | Ep11 Deploy to Azure ✅ |
-| `ep-12-end` | Ep12 CI/CD & Launch |
-| `main` | Final launched version |
+| `ep-12-end` | Ep12 CI/CD & Launch ✅ |
+| `main` | Final version (= `ep-12-end`) |
 
 ## Episodes
 
@@ -60,6 +60,15 @@ Each milestone branch is the finished code at that point in the series:
 5. Build the API · 6. Angular Signals UI · 7. Forms & Full CRUD ·
 8. Sign In with Entra ID · 9. Cart & Checkout Flow · 10. Tests & CI ·
 11. Deploy to Azure · 12. CI/CD & Launch
+
+## CI/CD & launch (Ep12)
+
+`docs/workflows/deploy.yml` deploys API + web to Azure with OIDC
+(no stored Azure secret), manual trigger + production approval gate.
+[`docs/LAUNCH_CHECKLIST.md`](docs/LAUNCH_CHECKLIST.md) is the honest
+pre-flight list: Entra IDs, Azure resources, workflow activation,
+smoke test, rollback, and this build's deliberate limitations
+(mock checkout, no payments).
 
 ## Deploy to Azure (Ep11)
 
