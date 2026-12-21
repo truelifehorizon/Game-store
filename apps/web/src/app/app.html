@@ -7,6 +7,7 @@
     </div>
     <!-- Ep08: browsing is public; sign-in unlocks writing. -->
     <div class="authbox">
+      <span class="cartbadge">Cart ({{ cart.count() }})</span>
       @if (auth.isSignedIn()) {
         <span>Signed in as {{ auth.userName() }}</span>
         <button type="button" (click)="auth.signOut()">Sign out</button>
@@ -39,10 +40,41 @@
   } @else {
     <section class="grid">
       @for (game of filtered(); track game.id) {
-        <app-game-card [game]="game" [canWrite]="auth.isSignedIn()" (edit)="startEdit($event)" (remove)="remove($event)" />
+        <app-game-card [game]="game" [canWrite]="auth.isSignedIn()" (addToCart)="cart.add($event)" (edit)="startEdit($event)" (remove)="remove($event)" />
       }
     </section>
   }
+  <!-- Ep09 cart + mock checkout. No card, no real payment. -->
+  <section class="editor" aria-label="Cart">
+    <h2>Your cart</h2>
+    @if (confirmation(); as order) {
+      <p>✅ Order #{{ order.id }} — {{ order.status }}</p>
+      <p>Server total: {{ order.total | currency }} (recalculated by the API)</p>
+      @for (line of order.items; track line.gameId) {
+        <p>{{ line.quantity }} × {{ line.title }} — {{ line.unitPrice | currency }} each</p>
+      }
+    }
+    @if (cart.items().length === 0) {
+      <p class="state">Your cart is empty. Add a game above.</p>
+    } @else {
+      @for (item of cart.items(); track item.gameId) {
+        <div class="row cartrow">
+          <span>{{ item.title }} — {{ item.price | currency }}</span>
+          <button type="button" (click)="cart.setQty(item.gameId, item.qty - 1)">−</button>
+          <span>{{ item.qty }}</span>
+          <button type="button" (click)="cart.setQty(item.gameId, item.qty + 1)">+</button>
+          <button type="button" (click)="cart.remove(item.gameId)">Remove</button>
+        </div>
+      }
+      <p><strong>Total (display): {{ cart.total() | currency }}</strong>
+         — the API recalculates this at checkout.</p>
+      @if (checkoutError()) { <p class="error">{{ checkoutError() }}</p> }
+      <button type="button" [disabled]="placingOrder()" (click)="checkout()">
+        {{ auth.isSignedIn() ? 'Place order (mock checkout)' : 'Sign in to check out' }}
+      </button>
+    }
+  </section>
+
   <!-- Ep07 form, Ep08 gate: hidden signed-out (API still guards). -->
   @if (auth.isSignedIn()) {
   <form class="editor" (submit)="$event.preventDefault(); save()">

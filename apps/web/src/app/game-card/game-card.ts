@@ -16,6 +16,7 @@ export class GameCard {
   // Ep07: the card asks; the parent decides (edit form / delete confirm).
   // Ep08: write buttons only exist for signed-in users.
   readonly canWrite = input(false);
+  readonly addToCart = output<Game>();
   readonly edit = output<Game>();
   readonly remove = output<Game>();
 }

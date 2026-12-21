@@ -11,6 +11,10 @@ public class StoreDbContext(DbContextOptions<StoreDbContext> options)
     // One DbSet = one table. This line declares the Games table.
     public DbSet<Game> Games => Set<Game>();
 
+    // Ep09: orders and their lines.
+    public DbSet<Order> Orders => Set<Order>();
+    public DbSet<OrderItem> OrderItems => Set<OrderItem>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -19,6 +23,21 @@ public class StoreDbContext(DbContextOptions<StoreDbContext> options)
         modelBuilder.Entity<Game>()
             .Property(g => g.Price)
             .HasPrecision(18, 2);
+
+        // Ep09: money precision + one order per idempotency key
+        // per user (the database backs up the controller check).
+        modelBuilder.Entity<Order>()
+            .Property(o => o.Total).HasPrecision(18, 2);
+        modelBuilder.Entity<Order>()
+            .HasIndex(o => new { o.UserId, o.IdempotencyKey }).IsUnique();
+        modelBuilder.Entity<OrderItem>()
+            .Property(i => i.UnitPrice).HasPrecision(18, 2);
+        modelBuilder.Entity<Order>()
+            .HasMany(o => o.Items).WithOne(i => i.Order)
+            .HasForeignKey(i => i.OrderId).OnDelete(DeleteBehavior.Cascade);
+        modelBuilder.Entity<OrderItem>()
+            .HasOne(i => i.Game).WithMany()
+            .HasForeignKey(i => i.GameId).OnDelete(DeleteBehavior.Restrict);
 
         // Seed data: six starter games, inserted by the first migration.
         // Fix a wrong row here (not by hand in the table) so every

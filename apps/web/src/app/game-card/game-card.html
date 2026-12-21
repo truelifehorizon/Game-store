@@ -7,6 +7,9 @@
   <h3>{{ game().title }}</h3>
   <p class="genre">{{ game().genre }}</p>
   <p class="price">{{ game().price | currency }}</p>
+  <div class="actions">
+    <button type="button" (click)="addToCart.emit(game())">Add to cart</button>
+  </div>
   @if (canWrite()) {
     <div class="actions">
       <button type="button" (click)="edit.emit(game())">Edit</button>

@@ -3,12 +3,21 @@
 // and form state (valid/touched/errors) is just more signals.
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { HttpClient, httpResource } from '@angular/common/http';
+import { CurrencyPipe } from '@angular/common';
 import { form, FormField, min, required } from '@angular/forms/signals';
 import { GameCard } from './game-card/game-card';
 import { AuthService } from './auth/auth.service';
+import { CartService } from './cart/cart.service';
 import type { Game } from './models/game';
 
 const API = 'http://localhost:5000/api/games';
+const ORDERS_API = 'http://localhost:5000/api/orders';
+
+// Ep09 confirmation receipt, exactly as the API returns it.
+interface OrderConfirmation {
+  id: number; status: string; total: number; placedAt: string;
+  items: { gameId: number; title: string; unitPrice: number; quantity: number }[];
+}
 
 // The form model: what the user is typing, before it becomes a Game.
 interface GameForm {
@@ -22,7 +31,7 @@ const emptyForm: GameForm = { title: '', genre: '', price: 0, releaseDate: '', i
 
 @Component({
   selector: 'app-root',
-  imports: [GameCard, FormField],
+  imports: [GameCard, FormField, CurrencyPipe],
   templateUrl: './app.html',
   styleUrl: './app.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -32,6 +41,13 @@ export class App {
   // Ep08: sign-in state drives which buttons exist (kindness);
   // the API's [Authorize] is the real guard (truth).
   protected readonly auth = inject(AuthService);
+  protected readonly cart = inject(CartService);
+  protected readonly confirmation = signal<OrderConfirmation | null>(null);
+  protected readonly checkoutError = signal('');
+  protected readonly placingOrder = signal(false);
+  // One key per checkout attempt: retries reuse it, so a double-click
+  // cannot create two orders (idempotency).
+  private checkoutKey = crypto.randomUUID();
   protected readonly title = signal('Game Store');
 
   protected readonly games = httpResource<Game[]>(() => API);
@@ -102,6 +118,32 @@ export class App {
         : e.status === 400 ? 'The API rejected that input — check the fields.'
         : e.status === 404 ? 'That game no longer exists.'
         : 'Save failed. Is the API running?'),
+    });
+  }
+
+  // Ep09 mock checkout: IDs + quantities only, never a client total.
+  protected checkout(): void {
+    if (this.cart.items().length === 0 || this.placingOrder()) return;
+    if (!this.auth.isSignedIn()) { this.auth.signIn(); return; }
+    this.placingOrder.set(true);
+    this.checkoutError.set('');
+    this.http.post<OrderConfirmation>(ORDERS_API, {
+      items: this.cart.items().map((i) => ({ gameId: i.gameId, quantity: i.qty })),
+      idempotencyKey: this.checkoutKey,
+    }).subscribe({
+      next: (order) => {
+        this.confirmation.set(order);
+        this.cart.clear();
+        this.checkoutKey = crypto.randomUUID(); // next order, new key
+        this.placingOrder.set(false);
+      },
+      error: (e) => {
+        this.placingOrder.set(false);
+        this.checkoutError.set(
+          e.status === 401 ? 'Sign in first — checkout is protected (401).'
+          : e.status === 400 ? 'The API rejected that order — a game may be gone.'
+          : 'Checkout failed. Is the API running?');
+      },
     });
   }
 
