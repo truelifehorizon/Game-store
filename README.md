@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep09 Cart & Checkout Flow)
+## Run it (Ep10 Tests & CI)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -49,7 +49,7 @@ Each milestone branch is the finished code at that point in the series:
 | `ep-07-end` | Ep07 Forms & Full CRUD ✅ |
 | `ep-08-end` | Ep08 Sign In with Entra ID ✅ |
 | `ep-09-end` | Ep09 Cart & Checkout Flow ✅ |
-| `ep-10-end` | Ep10 Tests & CI |
+| `ep-10-end` | Ep10 Tests & CI ✅ |
 | `ep-12-end` | Ep12 CI/CD & Launch |
 | `main` | Final launched version |
 
@@ -59,6 +59,16 @@ Each milestone branch is the finished code at that point in the series:
 5. Build the API · 6. Angular Signals UI · 7. Forms & Full CRUD ·
 8. Sign In with Entra ID · 9. Cart & Checkout Flow · 10. Tests & CI ·
 11. Deploy to Azure · 12. CI/CD & Launch
+
+## Tests & CI (Ep10)
+
+```bash
+dotnet test apps/api.Tests        # API unit tests (fake repo + in-memory EF)
+cd apps/web && npx ng test --watch=false   # cart + app tests (Vitest)
+```
+
+`.github/workflows/ci.yml` runs both builds and both test suites on
+every push to `main`/`ep-*` and every pull request.
 
 ## Cart & mock checkout (Ep09)
 
