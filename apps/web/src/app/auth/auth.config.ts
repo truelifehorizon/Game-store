@@ -5,6 +5,7 @@
 import { InteractionType, PublicClientApplication } from '@azure/msal-browser';
 import type { IPublicClientApplication } from '@azure/msal-browser';
 import type { MsalInterceptorConfiguration } from '@azure/msal-angular';
+import { environment } from '../../environments/environment';
 
 export const authConfig = {
   // Replace with your SPA registration's Application (client) ID.
@@ -13,7 +14,7 @@ export const authConfig = {
   tenantId: 'REPLACE_WITH_TENANT_ID',
   // The API's exposed scope: api://<api-client-id>/access_as_user
   apiScope: 'api://REPLACE_WITH_API_CLIENT_ID/access_as_user',
-  apiBaseUrl: 'http://localhost:5000/api',
+  apiBaseUrl: environment.apiBaseUrl, // Ep11: follows the environment
 };
 
 // True only after real registration IDs replace the placeholders.

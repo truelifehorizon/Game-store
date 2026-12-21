@@ -1,0 +1,43 @@
+# Ep10 — Continuous Integration: every push and pull request proves
+# the code still builds and the tests still pass. A red X here means
+# "fix it before it merges", which is much cheaper than fixing prod.
+name: CI
+
+on:
+  push:
+    branches: [main, "ep-*"]
+  pull_request:
+
+jobs:
+  api:
+    name: API build + tests (.NET)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "11.0.x"
+      - name: Build the API
+        run: dotnet build apps/api/GameStore.Api.csproj --configuration Release
+      - name: Run API unit tests
+        run: dotnet test apps/api.Tests/GameStore.Api.Tests.csproj --configuration Release
+
+  web:
+    name: Web build (Angular)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - name: Install exact dependencies
+        run: npm ci
+      - name: Build the storefront
+        run: npx ng build
+      - name: Run web unit tests
+        run: npx ng test --watch=false

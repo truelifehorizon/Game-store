@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep10 Tests & CI)
+## Run it (Ep11 Deploy to Azure)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -50,6 +50,7 @@ Each milestone branch is the finished code at that point in the series:
 | `ep-08-end` | Ep08 Sign In with Entra ID ✅ |
 | `ep-09-end` | Ep09 Cart & Checkout Flow ✅ |
 | `ep-10-end` | Ep10 Tests & CI ✅ |
+| `ep-11-end` | Ep11 Deploy to Azure ✅ |
 | `ep-12-end` | Ep12 CI/CD & Launch |
 | `main` | Final launched version |
 
@@ -59,6 +60,20 @@ Each milestone branch is the finished code at that point in the series:
 5. Build the API · 6. Angular Signals UI · 7. Forms & Full CRUD ·
 8. Sign In with Entra ID · 9. Cart & Checkout Flow · 10. Tests & CI ·
 11. Deploy to Azure · 12. CI/CD & Launch
+
+## Deploy to Azure (Ep11)
+
+Config + runbook only — no resources are created for you. See
+[`docs/DEPLOY_AZURE.md`](docs/DEPLOY_AZURE.md): Azure SQL, App Service,
+Static Web Apps, secrets in app settings, cost caution, smoke test.
+The web app reads its API address from
+`apps/web/src/environments/` (localhost in dev, Azure in production).
+
+> **Workflow files note:** the GitHub App used to build this repo
+> cannot write `.github/workflows/` (403). The ready-to-use workflows
+> live in [`docs/workflows/`](docs/workflows/); move them into
+> `.github/workflows/` in the GitHub UI (or grant the App the
+> *Workflows* permission) to activate CI/CD.
 
 ## Tests & CI (Ep10)
 

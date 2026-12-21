@@ -59,10 +59,14 @@ builder.Services.AddControllers();
 builder.Services.AddScoped<IGameRepository, EfGameRepository>();
 
 // CORS: browsers block cross-origin calls unless the API allows them.
-// Allow only the Angular dev server origin, on purpose (Ep06 uses it).
+// Ep11: allowed origins come from config — localhost in dev, your
+// Static Web Apps URL in Azure (Cors__AllowedOrigins__0 app setting).
+var allowedOrigins = builder.Configuration
+    .GetSection("Cors:AllowedOrigins").Get<string[]>()
+    ?? ["http://localhost:4200"];
 builder.Services.AddCors(options =>
     options.AddPolicy("AngularDev", policy => policy
-        .WithOrigins("http://localhost:4200")
+        .WithOrigins(allowedOrigins)
         .AllowAnyHeader()
         .AllowAnyMethod()));
 

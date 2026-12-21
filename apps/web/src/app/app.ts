@@ -9,9 +9,11 @@ import { GameCard } from './game-card/game-card';
 import { AuthService } from './auth/auth.service';
 import { CartService } from './cart/cart.service';
 import type { Game } from './models/game';
+import { environment } from '../environments/environment';
 
-const API = 'http://localhost:5000/api/games';
-const ORDERS_API = 'http://localhost:5000/api/orders';
+// Ep11: one configured base URL; dev = localhost, prod = Azure.
+const API = `${environment.apiBaseUrl}/games`;
+const ORDERS_API = `${environment.apiBaseUrl}/orders`;
 
 // Ep09 confirmation receipt, exactly as the API returns it.
 interface OrderConfirmation {

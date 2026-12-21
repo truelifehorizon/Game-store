@@ -1,0 +1,11 @@
+{
+  "_comment": "Ep11: Azure Static Web Apps routing. navigationFallback lets Angular handle client-side routes instead of returning 404 on refresh.",
+  "navigationFallback": {
+    "rewrite": "/index.html",
+    "exclude": ["/assets/*", "*.{css,js,ico,png,jpg,svg,json}"]
+  },
+  "globalHeaders": {
+    "X-Content-Type-Options": "nosniff",
+    "Referrer-Policy": "strict-origin-when-cross-origin"
+  }
+}
