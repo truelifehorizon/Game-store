@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep04 database)
+## Run it (Ep05 API)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -26,7 +26,7 @@ dotnet tool install --global dotnet-ef   # if needed
 dotnet ef database update
 cd ../..
 
-# Terminal 1 — the API (http://localhost:5000/health)
+# Terminal 1 — the API (try /health, /api/games, /api/games/1)
 cd apps/api
 dotnet run
 
@@ -44,7 +44,7 @@ Each milestone branch is the finished code at that point in the series:
 |---|---|
 | `ep-03-start` | Ep03 Scaffolding — this scaffold |
 | `ep-04-end` | Ep04 Database First ✅ |
-| `ep-05-end` | Ep05 Build the API |
+| `ep-05-end` | Ep05 Build the API ✅ |
 | `ep-06-end` | Ep06 Angular Signals UI |
 | `ep-07-end` | Ep07 Forms & Full CRUD |
 | `ep-10-end` | Ep10 Tests & CI |

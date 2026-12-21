@@ -1,8 +1,9 @@
 // Program.cs is where the API starts: build the app, wire services, run.
 // Ep03 scaffold: one health endpoint proves the API box is alive.
-// Ep04 adds the database. Controllers/DTOs/repository arrive in Ep05.
+// Ep04 added the database; Ep05 adds controllers, DTOs, repository.
 
 using GameStore.Api.Data;
+using GameStore.Api.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -18,6 +19,19 @@ builder.Services.AddDbContext<StoreDbContext>(options =>
 // Controllers are added now so Ep05 can drop GamesController straight in.
 builder.Services.AddControllers();
 
+// Ep05: dependency injection. When a controller asks for
+// IGameRepository, hand it the EF Core implementation.
+// "Scoped" = one instance per HTTP request, like the DbContext.
+builder.Services.AddScoped<IGameRepository, EfGameRepository>();
+
+// CORS: browsers block cross-origin calls unless the API allows them.
+// Allow only the Angular dev server origin, on purpose (Ep06 uses it).
+builder.Services.AddCors(options =>
+    options.AddPolicy("AngularDev", policy => policy
+        .WithOrigins("http://localhost:4200")
+        .AllowAnyHeader()
+        .AllowAnyMethod()));
+
 var app = builder.Build();
 
 // GET /health -> { "status": "ok", "message": "Game Store API is running" }
@@ -28,5 +42,6 @@ app.MapGet("/health", () => Results.Ok(new
     message = "Game Store API is running"
 }));
 
+app.UseCors("AngularDev");
 app.MapControllers();
 app.Run();
