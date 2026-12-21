@@ -6,4 +6,13 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>GameStore.Api</RootNamespace>
   </PropertyGroup>
+  <!-- Ep04: EF Core 11 + SQL Server provider. Design package lets
+       "dotnet ef migrations add" read this project at design time. -->
+  <ItemGroup>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
 </Project>
