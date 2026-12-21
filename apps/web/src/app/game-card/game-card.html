@@ -7,4 +7,8 @@
   <h3>{{ game().title }}</h3>
   <p class="genre">{{ game().genre }}</p>
   <p class="price">{{ game().price | currency }}</p>
+  <div class="actions">
+    <button type="button" (click)="edit.emit(game())">Edit</button>
+    <button type="button" (click)="remove.emit(game())">Delete</button>
+  </div>
 </article>

@@ -15,7 +15,7 @@ Browser → API → Database → Cloud.
 
 Made for novice programmers, career switchers, and self-taught developers. No jargon without a definition.
 
-## Run it (Ep06 Signals UI)
+## Run it (Ep07 Forms & Full CRUD)
 
 Prerequisites: Node LTS + Angular CLI, .NET SDK, Git (Ep02 verifies each).
 
@@ -46,7 +46,7 @@ Each milestone branch is the finished code at that point in the series:
 | `ep-04-end` | Ep04 Database First ✅ |
 | `ep-05-end` | Ep05 Build the API ✅ |
 | `ep-06-end` | Ep06 Angular Signals UI ✅ |
-| `ep-07-end` | Ep07 Forms & Full CRUD |
+| `ep-07-end` | Ep07 Forms & Full CRUD ✅ |
 | `ep-10-end` | Ep10 Tests & CI |
 | `ep-12-end` | Ep12 CI/CD & Launch |
 | `main` | Final launched version |

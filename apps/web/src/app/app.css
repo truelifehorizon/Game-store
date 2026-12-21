@@ -7,3 +7,7 @@ button{padding:.45rem .9rem;border-radius:999px;border:1px solid #26335c;backgro
 button.active{background:#22d3ee;color:#0e1424;font-weight:700}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
 .state{padding:2rem;text-align:center;color:#a5b4fc}
+.editor{margin-top:2.5rem;background:#141c33;border:1px solid #26335c;border-radius:14px;padding:1.2rem;display:grid;gap:.7rem;max-width:480px}
+.editor label{display:grid;gap:.3rem}.editor input{padding:.55rem;border-radius:8px;border:1px solid #26335c;background:#0e1424;color:inherit}
+.error{color:#f0abfc;margin:0}.row{display:flex;gap:.6rem}
+button:disabled{opacity:.45;cursor:not-allowed}

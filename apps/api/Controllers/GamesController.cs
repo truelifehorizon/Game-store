@@ -27,4 +27,28 @@ public class GamesController(IGameRepository games) : ControllerBase
         var game = await games.GetByIdAsync(id, cancellationToken);
         return game is null ? NotFound() : Ok(GameDto.FromGame(game));
     }
+
+    // Ep07 — full CRUD. Status codes tell the story:
+    // POST creates -> 201 + new game; PUT/DELETE -> 204 (done, nothing
+    // to say); bad input -> 400 (automatic); missing id -> 404.
+
+    [HttpPost]
+    public async Task<ActionResult<GameDto>> Create(
+        GameInputDto input, CancellationToken cancellationToken)
+    {
+        var created = await games.AddAsync(input.ToGame(), cancellationToken);
+        return CreatedAtAction(nameof(GetById), new { id = created.Id },
+            GameDto.FromGame(created));
+    }
+
+    [HttpPut("{id:int}")]
+    public async Task<IActionResult> Update(
+        int id, GameInputDto input, CancellationToken cancellationToken)
+        => await games.UpdateAsync(id, input.ToGame(), cancellationToken)
+            ? NoContent() : NotFound();
+
+    [HttpDelete("{id:int}")]
+    public async Task<IActionResult> Delete(int id, CancellationToken cancellationToken)
+        => await games.DeleteAsync(id, cancellationToken)
+            ? NoContent() : NotFound();
 }

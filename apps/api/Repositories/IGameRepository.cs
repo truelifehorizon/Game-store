@@ -10,4 +10,10 @@ public interface IGameRepository
 {
     Task<IReadOnlyList<Game>> GetAllAsync(CancellationToken cancellationToken = default);
     Task<Game?> GetByIdAsync(int id, CancellationToken cancellationToken = default);
+
+    // Ep07 writes. Add returns the saved game (with its new Id).
+    // Update/Delete return false when the id does not exist (-> 404).
+    Task<Game> AddAsync(Game game, CancellationToken cancellationToken = default);
+    Task<bool> UpdateAsync(int id, Game changes, CancellationToken cancellationToken = default);
+    Task<bool> DeleteAsync(int id, CancellationToken cancellationToken = default);
 }

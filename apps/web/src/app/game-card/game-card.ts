@@ -1,5 +1,5 @@
 // Ep06 — GameCard: one job, show one game. Standalone + OnPush.
-import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
 import { CurrencyPipe } from '@angular/common';
 import type { Game } from '../models/game';
 
@@ -13,4 +13,7 @@ import type { Game } from '../models/game';
 export class GameCard {
   // Required input signal: this card can never render half a game.
   readonly game = input.required<Game>();
+  // Ep07: the card asks; the parent decides (edit form / delete confirm).
+  readonly edit = output<Game>();
+  readonly remove = output<Game>();
 }
