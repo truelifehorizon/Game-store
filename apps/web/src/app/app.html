@@ -1,8 +1,32 @@
-<!-- Home page (Ep03 scaffold). The game grid arrives in Ep06. -->
+<!-- Ep06: four honest states — loading, error, empty, ready. -->
 <main class="home">
   <h1>{{ title() }}</h1>
-  <p>{{ tagline() }}</p>
-  <p>Browser &rarr; API &rarr; Database &rarr; Cloud</p>
-  <p class="hint">Scaffold milestone: this page runs. Next, the database (Ep04).</p>
+  <p class="tagline">Build with AI: Full-Stack Game Store</p>
+
+  <div class="controls">
+    <input type="search" placeholder="Search games…" aria-label="Search games"
+           [value]="search()" (input)="onSearch($event)" />
+    <div class="pills">
+      @for (g of genres(); track g) {
+        <button type="button" [class.active]="genre() === g" (click)="genre.set(g)">{{ g }}</button>
+      }
+    </div>
+  </div>
+
+  @if (games.isLoading()) {
+    <p class="state">Loading games…</p>
+  } @else if (games.error()) {
+    <div class="state">
+      <p>Could not load games. Is the API running on port 5000?</p>
+      <button type="button" (click)="games.reload()">Retry</button>
+    </div>
+  } @else if (filtered().length === 0) {
+    <p class="state">No games match that search yet.</p>
+  } @else {
+    <section class="grid">
+      @for (game of filtered(); track game.id) {
+        <app-game-card [game]="game" />
+      }
+    </section>
+  }
 </main>
-<router-outlet />

@@ -1,0 +1,10 @@
+<article class="card">
+  @if (game().imageUrl) {
+    <img [src]="game().imageUrl" [alt]="game().title + ' cover'" />
+  } @else {
+    <div class="cover" aria-hidden="true">{{ game().title.charAt(0) }}</div>
+  }
+  <h3>{{ game().title }}</h3>
+  <p class="genre">{{ game().genre }}</p>
+  <p class="price">{{ game().price | currency }}</p>
+</article>

@@ -1,2 +1,9 @@
-.home { font-family: system-ui, sans-serif; text-align: center; margin-top: 4rem; }
-.hint { color: #555; }
+.home{max-width:1080px;margin:0 auto;padding:2rem 1rem;font-family:system-ui,sans-serif;color:#e5e9f5}
+h1{margin-bottom:.2rem}.tagline{color:#a5b4fc}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:1.5rem 0}
+input[type=search]{padding:.6rem .9rem;border-radius:10px;border:1px solid #26335c;background:#0e1424;color:inherit;min-width:240px}
+.pills{display:flex;gap:.5rem;flex-wrap:wrap}
+button{padding:.45rem .9rem;border-radius:999px;border:1px solid #26335c;background:#141c33;color:inherit;cursor:pointer}
+button.active{background:#22d3ee;color:#0e1424;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem}
+.state{padding:2rem;text-align:center;color:#a5b4fc}
